@@ -351,6 +351,7 @@ section{padding:60px 0;position:relative}
 /* 感想スクショ（画像は無加工・原寸比率。外側に薄い影だけ） */
 .shot{margin:18px 0}
 .shot img{width:100%;height:auto;display:block;box-shadow:0 6px 22px rgba(20,17,34,.14)}
+.shot figcaption{margin-top:9px;text-align:right;font-size:12.5px;font-weight:700;letter-spacing:.08em;color:var(--ink2)}
 .gradline{height:2px;background:linear-gradient(90deg,var(--rose),var(--wis));margin:14px 0 16px;border:0}
 
 /* ---------- 警告 ---------- */
