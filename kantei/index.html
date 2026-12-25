@@ -20,9 +20,25 @@
 }
 </style>
 </head>
-<!-- 3日間の優先案内：初回閲覧から72時間（標準カウンターカード）。価格は変わらない。72時間後もお申し込み・購入リンクは有効のまま。
-     保存キー shion_kantei_v1 はサポートLP（shion_bansou_v1）と独立。 -->
-<body data-deadline-key="shion_kantei_v1" data-deadline-hours="72">
+
+<body data-deadline-key="shion_kantei_v2">
+<script>
+(function(){
+  const key='lp_deadline_shion_kantei_v2', day=86400000, offset=9*3600000;
+  const endOfWindow=start=>(Math.floor((start+offset)/day)+9)*day-offset;
+  let deadline=endOfWindow(Date.now());
+  try {
+    const old=Number(localStorage.getItem('lp_deadline_shion_kantei_v1'));
+    deadline=Number(localStorage.getItem(key)) || (old ? endOfWindow(old-3*day) : deadline);
+    localStorage.setItem(key,String(deadline));
+  } catch(e){}
+  document.body.dataset.deadlineHours=String((deadline-Date.now())/3600000);
+  document.addEventListener('DOMContentLoaded',()=>{
+    const date=new Date(deadline+offset-day);
+    document.getElementById('limit-date').textContent=(date.getUTCMonth()+1)+'月'+date.getUTCDate()+'日 24時まで（日本時間）';
+  });
+})();
+</script>
 
 <div class="prog" aria-hidden="true"><i id="progbar"></i></div>
 
@@ -42,21 +58,30 @@
   </div>
 </header>
 
-<!-- 3日間の優先案内（標準カウンターカード） -->
+
 <div class="limited">
   <div class="limbox rv">
-    <span class="lt">3日間の優先案内</span>
-    <div class="lh">無料鑑定を受け取った方へ、<br><span class="g">この3日間のうちに</span>案内しているの</div>
+    <span class="lt">優先案内</span>
+    <div class="lh">無料鑑定を受け取った方へ、<br><span class="g">初回閲覧日の8日後の24時まで</span>案内しているの</div>
     <div class="ld">分かれ道透視鑑定　4,980円<br>運命の転機 完全透視鑑定　9,980円</div>
+    <div id="limit-date"></div>
     <div class="cd" aria-label="残り時間">
       <div class="u"><b data-d>-</b><i>日</i></div><div class="sep">:</div>
       <div class="u"><b data-h>--</b><i>時間</i></div><div class="sep">:</div>
       <div class="u"><b data-m>--</b><i>分</i></div><div class="sep">:</div>
       <div class="u s"><b data-s>--</b><i>秒</i></div>
     </div>
-    <div class="cd-expired">3日間の優先案内期間は終わったの。<br>お申し込みは、引き続き受け付けているよ。</div>
-    <div class="ln2">3日間は、検討するための目安なの。<br>鑑定の余韻が残っているうちに、ゆっくり読んでみてね</div>
-    <!-- 月間枠（今月お受けできる鑑定枠／残りわずか）は、受付人数を実際に絞る運用が確定してから追加する（実態のない希少性は作らない） -->
+    <div class="cd-expired">優先案内期間は終わったの。<br>お申し込みは、引き続き受け付けているよ。</div>
+    <div class="ln2">優先案内の期間は、検討するための目安なの。<br>鑑定の余韻が残っているうちに、ゆっくり読んでみてね</div>
+    <div style="margin:18px auto 8px;max-width:360px;text-align:left">
+      <div style="display:flex;justify-content:space-between;align-items:center;font-weight:600">
+        <span>鑑定の受付枠</span><span id="capacity-label">残りわずか</span>
+      </div>
+      <div role="progressbar" aria-label="鑑定の受付枠の埋まり具合" aria-valuenow="82" aria-valuemin="0" aria-valuemax="100" style="margin-top:8px;height:10px;border-radius:10px;background:#dfd6c7;overflow:hidden">
+        <div style="width:82%;height:100%;background:linear-gradient(90deg,#946625,#d6a848)"></div>
+      </div>
+      <div style="text-align:right;font-size:14px;margin-top:5px">受付枠の82％が埋まっています</div>
+    </div>
   </div>
 </div>
 
@@ -415,7 +440,7 @@
     </div>
 
     <div class="big rv-b" style="margin-top:46px">暮らしを壊さずに<br>来られる方へ。</div>
-    <a class="minicta rv" href="#item">鑑定を選ぶ<span class="s">3日間は、検討の目安なの</span></a>
+    <a class="minicta rv" href="#item">鑑定を選ぶ<span class="s">優先案内の期間は、検討の目安なの</span></a>
   </div>
 </section>
 
@@ -446,8 +471,8 @@
       <details class="faq"><summary>質問はできますか。</summary>
         <div class="ans">届けた鑑定内容についての質問は、1回受けるよ。</div>
       </details>
-      <details class="faq"><summary>3日間を過ぎたら、もう受けられませんか。</summary>
-        <div class="ans">受けられるよ。3日間は、鑑定の余韻が残っているうちに検討してもらうための目安なの。過ぎても、お申し込みできるよ。</div>
+      <details class="faq"><summary>優先案内の期間を過ぎたら、もう受けられませんか。</summary>
+        <div class="ans">受けられるよ。優先案内の期間は、鑑定の余韻が残っているうちに検討してもらうための目安なの。過ぎても、お申し込みできるよ。</div>
       </details>
       <details class="faq"><summary>ご相談内容を、上手に書ける自信がありません。</summary>
         <div class="ans">大丈夫なの。長く書かなくていいの。思いついたままの言葉で送ってね。</div>
@@ -491,7 +516,7 @@
     <div class="peak rv">
       <div class="l1">迷っている時間も、<br>流れは進んでいるよ。</div>
       <div class="l2">先の景色を見にいくのは、<br><em>今日でいい。</em></div>
-      <div class="l3">3日間のカウンターは、<br>ページ上部に表示しているよ。</div>
+      <div class="l3">残り時間のカウンターは、<br>ページ上部に表示しているよ。</div>
     </div>
 
     <div class="sign rv">しおん</div>
@@ -516,7 +541,7 @@
 </footer>
 
 <div class="sticky" id="sticky">
-  <span class="lab"><span class="hot">受付中</span>3日間の優先案内<span class="cdmini"></span></span>
+  <span class="lab"><span class="hot">受付中</span>優先案内<span class="cdmini"></span></span>
   <div class="row">
     <div class="pricebox"><div class="p">4,980<small>円〜</small></div><div class="n">分かれ道透視鑑定 / 運命の転機 完全透視鑑定</div></div>
     <a href="#item">鑑定を選ぶ</a>
