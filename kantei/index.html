@@ -24,8 +24,11 @@
 .limited .ld,.limited .cd i{color:#b3a3c1}
 .limited .lh .g,.limited .ln2,.limited #limit-date{color:#f2dfa9}
 .limited #limit-date{font-size:12px;line-height:1.9;letter-spacing:.035em}
-.limited .cd .sep{padding-bottom:9px;opacity:.32;animation:none}
-.limited .cd .u b{font-size:clamp(30px,8vw,42px)}
+.limited .cd{display:grid;grid-template-columns:repeat(3,1fr 10px) 1fr;gap:0;max-width:340px;margin:14px auto;align-items:center}
+.limited .cd.expired{display:grid!important}
+.limited .cd .sep{padding:0;color:#784339;opacity:.65;animation:none;font-size:26px}
+.limited .cd .u b{font:600 clamp(32px,11vw,54px)/1 var(--lat);min-width:0;letter-spacing:.02em;color:white}
+.limited .cd .u i{font-size:12px;margin-top:9px}
 .limited .cd .u.s b{color:#ffb39f}
 .slots{margin-top:20px;font-size:13px}
 .slots header{display:flex;align-items:baseline;justify-content:space-between}
@@ -49,6 +52,15 @@
   } catch(e){}
   document.body.dataset.deadlineHours=String((deadline-Date.now())/3600000);
   document.addEventListener('DOMContentLoaded',()=>{
+    const counter=document.querySelector('.limited .cd');
+    function finish(){
+      if(!counter.classList.contains('expired')) return;
+      counter.querySelectorAll('b').forEach(b=>b.textContent=b.hasAttribute('data-d')?'0':'00');
+      observer.disconnect();
+    }
+    const observer=new MutationObserver(finish);
+    observer.observe(counter,{attributes:true,attributeFilter:['class']});
+    finish();
     const date=new Date(deadline+offset-day);
     document.getElementById('limit-date').title=(date.getUTCMonth()+1)+'月'+date.getUTCDate()+'日 24時まで（日本時間）';
   });
